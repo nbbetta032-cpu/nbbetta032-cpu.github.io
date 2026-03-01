@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- CRITÈRE : Titre de la page -->
+    <title>Mon Univers Créatif</title>
+    
+    <!-- CRITÈRE : Utilisation de plusieurs polices Google Fonts -->
+    <!-- 'Caveat' pour le côté cursif/logo (comme sur ta maquette) et 'Inter' pour le texte lisible -->
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS pour faciliter la mise en page rapide -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- CRITÈRE : Fichier CSS unique (Intégré ici pour la démo, à placer dans style.css pour le rendu final) -->
+    <style>
+        /* --- DÉBUT DU FICHIER STYLE.CSS --- */
+        
+        /* Variables de couleurs basées sur ta maquette (Bleu nuit et Orange corail) */
+        :root {
+            --bg-darker: #0f172a;    /* Fond principal très sombre */
+            --bg-card: #1e293b;      /* Fond légèrement plus clair pour les sections */
+            --accent: #f97316;       /* Orange vif */
+            --text-light: #f8fafc;   /* Blanc cassé pour les titres */
+            --text-muted: #94a3b8;   /* Gris pour les paragraphes */
+        }
+
+        /* Styles de base */
+        body {
+            background-color: transparent; /* Modifié : Rendu transparent pour voir le fond flou */
+            color: var(--text-light);
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            overflow-x: hidden; /* Empêche le défilement horizontal */
+        }
+
+        /* NOUVEAU : Arrière-plan dynamique flou */
+        .dynamic-bg {
+            position: fixed;
+            top: -5%; left: -5%; width: 110%; height: 110%; /* Plus grand pour cacher les bords nets du flou */
+            z-index: -10;
+            background-size: cover;
+            background-position: center;
+            filter: blur(25px) brightness(0.25); /* Flou fort et assombri pour lire le texte */
+            transition: background-image 0.8s ease-in-out;
+        }
+
+        /* Typographie personnalisée */
+        .logo-font {
+            font-family: 'Caveat', cursive;
+            color: var(--accent);
+            font-size: 2.5rem;
+            letter-spacing: 1px;
+        }
+
+        h1, h2, h3 {
+            color: var(--text-light);
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        p {
+            color: var(--text-muted);
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+
+        /* CRITÈRE : Avatar en haut à gauche */
+        .avatar-header {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            border: 3px solid var(--accent);
+            object-fit: cover;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+        }
+
+        /* Navigation */
+        header {
+            background-color: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        nav a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 400;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        nav a:hover, nav a.active-link {
+            color: var(--accent);
+        }
+
+        /* Styles des pages (pour la simulation JS) */
+        .page {
+            display: none;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        .active-page {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Section Hero (Bannière du haut comme sur la maquette) */
+        .hero-section {
+            position: relative;
+            padding: 8rem 2rem;
+            background-size: cover;
+            background-position: center;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+        
+        /* Calque sombre par dessus l'image de fond */
+        .hero-overlay {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(to right, rgba(15,23,42,0.9) 0%, rgba(15,23,42,0.6) 100%);
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Bouton style maquette */
+        .btn-accent {
+            background-color: var(--accent);
+            color: white;
+            padding: 0.75rem 2rem;
+            border-radius: 0.25rem;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+            transition: background 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.85rem;
+        }
+        .btn-accent:hover {
+            background-color: #ea580c;
+        }
+
+        /* Disposition texte/image (Style Maquette) */
+        .content-row {
+            display: flex;
+            flex-direction: column;
+            gap: 4rem;
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        /* Sur grand écran, on met côte à côte */
+        @media (min-width: 768px) {
+            .content-row {
+                flex-direction: row;
+                align-items: center;
+            }
+            .content-row.reverse {
+                flex-direction: row-reverse;
+            }
+            .content-text, .content-image {
+                flex: 1;
+            }
+        }
+
+        .content-image img {
+            width: 100%;
+            border-radius: 12px;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5);
+            transition: transform 0.3s;
+        }
+
+        .content-image img:hover {
+            transform: scale(1.02);
+        }
+
+        .section-title {
+            color: var(--accent);
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* Liste stylisée */
+        ul.custom-list {
+            list-style: none;
+            padding-left: 0;
+            margin-bottom: 1.5rem;
+        }
+        ul.custom-list li {
+            position: relative;
+            padding-left: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-muted);
+        }
+        ul.custom-list li::before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-weight: bold;
+        }
+        /* --- FIN DU FICHIER STYLE.CSS --- */
+    </style>
+</head>
+<body>
+
+    <!-- NOUVEAU : Conteneur pour le fond flouté dynamique (initialisé sur l'image d'accueil) -->
+    <div id="dynamic-bg" class="dynamic-bg" style="background-image: url('https://images.unsplash.com/photo-1550684848-fac1c5b4e853?q=80&w=2070&auto=format&fit=crop');"></div>
+
+    <!-- ================= HEADER ================= -->
+    <header class="py-4 px-6 md:px-12 flex flex-col md:flex-row items-center justify-between gap-4">
+        <div class="flex items-center gap-4">
+            <!-- CRITÈRE : Avatar en haut à gauche. IMPORTANT : Place ton image "avatar.jpg" dans le même dossier ! -->
+            <img src="avatar.jpg" alt="Mon Avatar" class="avatar-header" onerror="this.src='https://ui-avatars.com/api/?name=Avatar&background=f97316&color=fff&size=100'">
+            <div class="logo-font">Mon Univers</div>
+        </div>
+        
+        <nav class="flex gap-6">
+            <!-- CRITÈRE : Liens relatifs (Navigation) -->
+            <a href="#" class="nav-link active-link" onclick="showPage('accueil', this)">Accueil</a>
+            <a href="#" class="nav-link" onclick="showPage('football', this)">Football</a>
+            <a href="#" class="nav-link" onclick="showPage('chiens', this)">Les Chiens</a>
+            <a href="#" class="nav-link" onclick="showPage('3d', this)">Modélisation 3D</a>
+        </nav>
+    </header>
+
+    <main>
+        <!-- ================= PAGE 1 : ACCUEIL ================= -->
+        <!-- CRITÈRE : 4 pages distinctes (Simulées avec des <section> pour le projet) -->
+        <section id="accueil" class="page active-page">
+            
+            <!-- Hero Banner -->
+            <div class="hero-section" style="background-image: url('https://images.unsplash.com/photo-1550684848-fac1c5b4e853?q=80&w=2070&auto=format&fit=crop');">
+                <div class="hero-overlay"></div>
+                <div class="hero-content">
+                    <h1 class="text-4xl md:text-6xl max-w-2xl">Bienvenue dans mon Espace Créatif !</h1>
+                    <p class="max-w-xl text-lg mt-4 text-slate-300">
+                        Je suis un étudiant passionné par la technologie, le sport et les animaux. Explorez ce site pour découvrir les univers qui façonnent mon quotidien et nourrissent mon imagination.
+                    </p>
+                    <div class="mt-8">
+                        <a href="#intro" class="btn-accent">Explorer</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contenu alterné style maquette -->
+            <div id="intro" class="content-row">
+                <div class="content-text">
+                    <h2 class="section-title">Qui suis-je ?</h2>
+                    <h3 class="text-3xl mb-4">Un esprit curieux en constante évolution</h3>
+                    <!-- CRITÈRE : Au moins 5 balises (p, strong, em...) -->
+                    <p>
+                        Bonjour ! Je m'appelle <strong>Naïm</strong>. J'ai créé ce site Web dans le cadre d'un projet scolaire pour partager mes passions. Le design s'inspire de thèmes modernes avec un mode sombre profond et des contrastes marqués.
+                    </p>
+                    <p>
+                        Dans la vie, j'accorde énormément d'importance à <em>l'équilibre</em>. C'est pourquoi mes centres d'intérêt sont si variés : de l'effort physique intense sur un terrain à la concentration minutieuse devant un écran d'ordinateur.
+                    </p>
+                    <ul class="custom-list">
+                        <li>Développement de compétences techniques (HTML/CSS, Modélisation).</li>
+                        <li>Apprentissage du travail d'équipe et de la discipline.</li>
+                        <li>Respect de la nature et du monde animal.</li>
+                    </ul>
+                    <p class="mt-4">
+                        Ce portfolio n'est pas qu'un simple exercice, c'est une véritable fenêtre ouverte sur ma personnalité. J'ai voulu créer un espace qui me ressemble, à la fois structuré et créatif, où chaque page raconte une petite partie de mon histoire.
+                    </p>
+                    <!-- CRITÈRE : Au moins un lien absolu -->
+                    <a href="https://github.com" target="_blank" class="text-orange-500 hover:underline mt-4 inline-block">→ Voir mes projets sur GitHub</a>
+                </div>
+                <div class="content-image">
+                    <img src="https://images.unsplash.com/photo-1499951360447-b19be8fe80f5?q=80&w=1000&auto=format&fit=crop" alt="Espace de travail moderne">
+                </div>
+            </div>
+
+            <!-- NOUVELLE SECTION : Comment j'ai fait ce site -->
+            <div class="content-row reverse bg-slate-800/30">
+                <div class="content-text">
+                    <h2 class="section-title">Les Coulisses du Projet</h2>
+                    <h3 class="text-3xl mb-4">La démarche de création</h3>
+                    <p>
+                        La conception de ce portfolio a été un vrai défi technique. Plutôt que de simplement lister des informations, je voulais offrir une <strong>expérience visuelle moderne</strong>. C'est pour cela que j'ai opté pour un design "Dark Mode" (thème sombre) contrasté avec des éléments orange vif, ce qui met vraiment en valeur les photographies.
+                    </p>
+                    <p>
+                        J'ai structuré l'ensemble de mes pages en appliquant rigoureusement les bonnes pratiques d'intégration apprises en classe (hiérarchie des titres, séparation claire du contenu et de la mise en page). Ensuite, pour apporter une touche de dynamisme supplémentaire <em>(comme l'arrière-plan interactif ou la navigation fluide sans rechargement)</em>, je me suis fait accompagner par l'intelligence artificielle qui m'a aidé à comprendre et à générer ces comportements interactifs.
+                    </p>
+                </div>
+                <div class="content-image">
+                    <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=1000&auto=format&fit=crop" alt="Code sur un écran d'ordinateur">
+                </div>
+            </div>
+
+        </section>
+
+        <!-- ================= PAGE 2 : FOOTBALL ================= -->
+        <section id="football" class="page">
+            
+            <div class="hero-section" style="background-image: url('https://images.unsplash.com/photo-1579952363873-27f3bade9f55?q=80&w=2070&auto=format&fit=crop');">
+                <div class="hero-overlay"></div>
+                <div class="hero-content">
+                    <h1 class="text-4xl md:text-6xl max-w-2xl">Mon Sport : Le Football</h1>
+                    <p class="max-w-xl text-lg mt-4 text-slate-300">
+                        L'adrénaline de la compétition, l'intelligence tactique et la cohésion de groupe. Découvrez pourquoi le football est bien plus qu'un simple jeu pour moi.
+                    </p>
+                </div>
+            </div>
+
+            <div class="content-row">
+                <div class="content-text">
+                    <h2 class="section-title">L'esprit d'équipe</h2>
+                    <h3 class="text-3xl mb-4">La force du collectif avant tout</h3>
+                    <p>
+                        Sur un terrain de football, l'individualisme n'a pas sa place. Chaque victoire se construit ensemble. Il s'agit d'un <strong>sport universel</strong> qui abolit les barrières et rassemble les gens autour d'une passion commune. Que ce soit sur un city stade de quartier ou dans les plus grands stades du monde, la ferveur reste la même.
+                    </p>
+                    <p>
+                        J'aime particulièrement le moment où toute l'équipe célèbre un but. C'est la récompense d'efforts intenses lors des entraînements, courus parfois sous la pluie ou dans le froid. Le respect de l'adversaire, l'acceptation de la défaite et le respect des décisions arbitrales forgent également le <em>caractère</em> et nous préparent aux défis de la vie quotidienne.
+                    </p>
+                    <a href="https://fr.wikipedia.org/wiki/Football" target="_blank" class="text-orange-500 hover:underline">→ Lire l'histoire du football sur Wikipédia</a>
+                </div>
+                <div class="content-image">
+                    <img src="https://images.unsplash.com/photo-1511886929837-354d827aae26?q=80&w=1000&auto=format&fit=crop" alt="Joueurs de football célébrant">
+                </div>
+            </div>
+
+            <!-- Ligne inversée (image à gauche, texte à droite) -->
+            <div class="content-row reverse bg-slate-800/30">
+                <div class="content-text">
+                    <h2 class="section-title">Tactique et Stratégie</h2>
+                    <h3 class="text-3xl mb-4">Un jeu d'échecs sur gazon</h3>
+                    <p>
+                        Beaucoup voient le football comme un sport purement physique, mais c'est d'abord un véritable jeu intellectuel. Choisir entre un <strong>4-4-2 classique</strong> ou un <strong>4-3-3 ultra offensif</strong> modifie toute la dynamique d'une rencontre. Les entraîneurs doivent analyser les faiblesses de l'adversaire en temps réel.
+                    </p>
+                    <p>
+                        La préparation invisible joue aussi un rôle majeur aujourd'hui : l'alimentation, le sommeil, et l'analyse vidéo d'après-match sont devenus indispensables, même au niveau amateur.
+                    </p>
+                    <ul class="custom-list">
+                        <li>Le pressing haut pour étouffer l'adversaire dès la perte de balle.</li>
+                        <li>Le jeu de possession, dit "Tiki-Taka", pour faire courir et fatiguer l'équipe adverse.</li>
+                        <li>Les contre-attaques éclair exploitant la vitesse des ailiers.</li>
+                    </ul>
+                </div>
+                <div class="content-image">
+                    <img src="https://images.unsplash.com/photo-1522778119026-d647f0596c20?w=1000&auto=format&fit=crop" alt="Tableau tactique de football">
+                </div>
+            </div>
+
+        </section>
+
+        <!-- ================= PAGE 3 : LES CHIENS ================= -->
+        <section id="chiens" class="page">
+            
+            <div class="hero-section" style="background-image: url('https://images.unsplash.com/photo-1548199973-03cce0bbc87b?q=80&w=2000&auto=format&fit=crop');">
+                <div class="hero-overlay"></div>
+                <div class="hero-content">
+                    <h1 class="text-4xl md:text-6xl max-w-2xl">Les Chiens : Fidèles Compagnons</h1>
+                    <p class="max-w-xl text-lg mt-4 text-slate-300">
+                        Leur loyauté est inébranlable et leur affection inconditionnelle. Plongée dans l'univers fascinant du meilleur ami de l'homme.
+                    </p>
+                </div>
+            </div>
+
+            <div class="content-row">
+                <div class="content-text">
+                    <h2 class="section-title">La Relation Homme-Chien</h2>
+                    <h3 class="text-3xl mb-4">Un lien millénaire unique</h3>
+                    <p>
+                        Depuis la préhistoire, les loups apprivoisés sont devenus nos protecteurs et nos compagnons de route. Aujourd'hui, les chiens nous aident de multiples façons : chiens guides d'aveugles, chiens de sauvetage en montagne, chiens de thérapie, ou simplement d'adorables boules de poils qui nous attendent patiemment à la maison après une longue journée.
+                    </p>
+                    <p>
+                        Leur intelligence émotionnelle est exceptionnelle. Ils savent instinctivement quand nous sommes tristes et tentent de nous réconforter par leur simple présence. Leurs sens sont fascinants : un flair des milliers de fois plus développé que le nôtre et une ouïe capable de capter des fréquences inaudibles pour l'homme. <em>Avoir un chien implique de grandes responsabilités</em>, mais la joie et la vitalité qu'ils apportent au foyer sont inestimables.
+                    </p>
+                    <a href="https://www.scc.asso.fr/" target="_blank" class="text-orange-500 hover:underline">→ Site de la Société Centrale Canine</a>
+                </div>
+                <div class="content-image">
+                    <img src="https://images.unsplash.com/photo-1583337130417-3346a1be7dee?q=80&w=1000&auto=format&fit=crop" alt="Deux chiens qui regardent l'objectif">
+                </div>
+            </div>
+
+            <div class="content-row reverse bg-slate-800/30">
+                <div class="content-text">
+                    <h2 class="section-title">La Diversité des Races</h2>
+                    <h3 class="text-3xl mb-4">À chaque mode de vie son chien</h3>
+                    <p>
+                        Il existe plus de 300 races de chiens reconnues à travers le monde, chacune ayant été façonnée au fil des siècles pour répondre à des besoins spécifiques, avec des caractéristiques physiques et mentales très différentes :
+                    </p>
+                    <ul class="custom-list">
+                        <li><strong>Le Berger Australien :</strong> Hyperactif, extrêmement intelligent et dévoué, c'est le partenaire parfait pour les sportifs et les randonneurs.</li>
+                        <li><strong>Le Golden Retriever :</strong> Doux, patient, joueur et incroyablement attaché à sa famille, c'est le chien de compagnie par excellence.</li>
+                        <li><strong>Le Bouledogue Français :</strong> Calme, affectueux, un peu têtu, mais parfaitement adapté à une vie plus tranquille en appartement.</li>
+                    </ul>
+                    <p>Cependant, n'oublions pas les chiens croisés qui attendent une famille dans les refuges de la SPA ! Adopter un chien de refuge, c'est lui offrir une seconde chance inespérée.</p>
+                </div>
+                <div class="content-image">
+                    <img src="https://images.unsplash.com/photo-1544568100-847a948585b9?q=80&w=1000&auto=format&fit=crop" alt="Chien golden retriever">
+                </div>
+            </div>
+
+        </section>
+
+        <!-- ================= PAGE 4 : MODÉLISATION 3D ================= -->
+        <section id="3d" class="page">
+            
+            <div class="hero-section" style="background-image: url('https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=2000&auto=format&fit=crop');">
+                <div class="hero-overlay"></div>
+                <div class="hero-content">
+                    <h1 class="text-4xl md:text-6xl max-w-2xl">Modélisation & Art 3D</h1>
+                    <p class="max-w-xl text-lg mt-4 text-slate-300">
+                        Sculpter des mondes virtuels, imaginer des concepts futuristes et donner vie à l'impossible grâce aux logiciels de création 3D.
+                    </p>
+                </div>
+            </div>
+
+            <div class="content-row">
+                <div class="content-text">
+                    <h2 class="section-title">Le Processus Créatif</h2>
+                    <h3 class="text-3xl mb-4">De l'idée à l'image finale</h3>
+                    <p>
+                        La création d'une image ou d'une animation en 3D est un processus technique rigoureux mais extrêmement satisfaisant sur le plan artistique. Cela demande de la patience, une bonne vision spatiale et le sens du détail. Chaque projet commence souvent par un simple cube ou une sphère, que l'on va manipuler pour lui donner vie.
+                    </p>
+                    <ol class="list-decimal pl-5 text-slate-400 mb-6 space-y-2">
+                        <li><strong>La Modélisation :</strong> Création de la géométrie de base en sculptant et manipulant des milliers de petits polygones.</li>
+                        <li><strong>Le Texturage et Shading :</strong> Application de matériaux réalistes (métal rouillé, verre, peau) en gérant la façon dont ils réagissent à la lumière.</li>
+                        <li><strong>L'Éclairage :</strong> Positionnement des lampes virtuelles (soleil, spots) pour créer l'atmosphère de la scène.</li>
+                        <li><strong>Le Rendu (Rendering) :</strong> Le calcul final intensif par la carte graphique de l'ordinateur pour générer l'image HD.</li>
+                    </ol>
+                    <a href="https://www.blender.org" target="_blank" class="text-orange-500 hover:underline">→ Découvrir le logiciel Blender</a>
+                </div>
+                <div class="content-image">
+                    <!-- Image simulant l'interface d'un logiciel 3D (comme sur ta maquette) -->
+                    <img src="https://images.unsplash.com/photo-1633356122544-f134324a6cee?q=80&w=1000&auto=format&fit=crop" alt="Interface de logiciel 3D sur écrans">
+                </div>
+            </div>
+
+            <div class="content-row reverse bg-slate-800/30">
+                <div class="content-text">
+                    <h2 class="section-title">L'Industrie de l'Image</h2>
+                    <h3 class="text-3xl mb-4">Jeux vidéo et Cinéma</h3>
+                    <p>
+                        Aujourd'hui, la 3D est absolument partout autour de nous. Elle permet de créer les effets spéciaux époustouflants des grands blockbusters du cinéma, de concevoir les univers immersifs et gigantesques de nos jeux vidéo préférés, et même de simuler des projets architecturaux ou médicaux avant leur fabrication réelle.
+                    </p>
+                    <p>
+                        C'est un domaine <em>en constante et rapide évolution</em> technologique. L'arrivée de moteurs de rendu en temps réel très puissants (comme Unreal Engine 5) est en train de bouleverser la façon dont les artistes travaillent, effaçant de plus en plus la frontière entre la réalité et le virtuel.
+                    </p>
+                </div>
+                <div class="content-image">
+                    <!-- Image de ville futuriste 3D -->
+                    <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=1000&auto=format&fit=crop" alt="Ville futuriste en 3D cyberpunk">
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Pied de page -->
+    <footer class="bg-slate-900 border-t border-slate-800 py-8 text-center mt-12">
+        <p class="text-slate-500 text-sm">
+            &copy; 2024 Mon Univers - Projet Scolaire de Technologie.<br>
+            Réalisé avec passion en HTML, CSS et JavaScript.
+        </p>
+    </footer>
+
+    <!-- CRITÈRE : JavaScript pour simuler la navigation entre les 4 pages distinctes -->
+    <script>
+        // NOUVEAU : Dictionnaire des images de fond correspondant à chaque page
+        const bgImages = {
+            'accueil': 'https://images.unsplash.com/photo-1550684848-fac1c5b4e853?q=80&w=2070&auto=format&fit=crop',
+            'football': 'https://images.unsplash.com/photo-1579952363873-27f3bade9f55?q=80&w=2070&auto=format&fit=crop',
+            'chiens': 'https://images.unsplash.com/photo-1548199973-03cce0bbc87b?q=80&w=2000&auto=format&fit=crop',
+            '3d': 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=2000&auto=format&fit=crop'
+        };
+
+        function showPage(pageId, linkElement) {
+            // 1. Cacher toutes les sections (pages)
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(p => {
+                p.classList.remove('active-page');
+            });
+            
+            // 2. Afficher la page demandée
+            document.getElementById(pageId).classList.add('active-page');
+            
+            // 3. Mettre à jour la couleur orange sur le menu de navigation
+            const links = document.querySelectorAll('.nav-link');
+            links.forEach(l => l.classList.remove('active-link'));
+            if(linkElement) {
+                linkElement.classList.add('active-link');
+            }
+            
+            // NOUVEAU : Changer l'image de fond dynamique
+            if(bgImages[pageId]) {
+                document.getElementById('dynamic-bg').style.backgroundImage = `url('${bgImages[pageId]}')`;
+            }
+
+            // 4. Remonter doucement en haut de la page
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
